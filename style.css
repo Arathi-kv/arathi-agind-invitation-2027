@@ -260,3 +260,14 @@ html body #couple,html body #couple .stick{background:#fcf9f3;color-scheme:light
 .eseal{background:radial-gradient(circle at 35% 30%,#f3d98f,#c9a24f 55%,#9a7430)!important;color:#6b4c14!important;box-shadow:inset 0 2px 4px rgba(255,255,255,.55),inset 0 -4px 8px rgba(90,60,10,.45),0 6px 14px rgba(0,0,0,.4)!important}
 .eseal svg g{stroke:#7a5a22!important}.eseal svg{filter:drop-shadow(0 1px 0 rgba(255,235,170,.7))}.eseal b{color:#6b4c14;text-shadow:0 1px 0 rgba(255,235,170,.7)}
 #hint{background:transparent;border:1px solid #a47b3e;color:#59664b;box-shadow:none}
+
+/* Envelope colour: light blush (change these three gradients to try other light colours) */
+.env{filter:drop-shadow(0 16px 24px rgba(120,70,50,.28))}
+.eb{background:linear-gradient(135deg,#e9c6bb,#dcae9f)!important}
+.efront{background:linear-gradient(150deg,#f8e2da 0%,#efcbc0 60%,#e6b9ab 100%)!important}
+.eflap{background:linear-gradient(#fbebe5,#f0cfc4)!important}
+#hint{color:#8a5a44}
+
+/* Invitation card: names in soft rose pink instead of green (change #cc7a88 to any colour) */
+.ecard .script{color:#cc7a88!important}
+.ecard .overline{color:#a47b3e}
