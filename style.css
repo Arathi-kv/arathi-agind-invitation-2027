@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&text=0123456789&display=swap');
 
 @font-face{font-family:"NotoML";font-weight:400;src:url(assets/fonts/file1.woff2) format("woff2")}
 
@@ -228,3 +229,34 @@ footer.ft{background:#242a20;color:#e9dfce;text-align:center;padding:40px 20px c
 
 /* Our Love Story: same light background on every device and colour mode (matches desktop) */
 html body #couple,html body #couple .stick{background:#fcf9f3;color-scheme:light;--ink:#30291f;--muted:#7a6f5e;--gold:#a47b3e;--green:#59664b;color:#30291f}
+
+/* Mobile countdown: show only the days left */
+@media (max-width:640px){
+  .count>i,.count>div:nth-of-type(n+2){display:none}
+  .count>div:first-of-type{min-width:0;gap:10px}
+  .count strong{font-size:clamp(110px,38vw,170px);line-height:1}
+  .count span{font-size:11px;letter-spacing:.3em}
+}
+
+/* Days-left number: its own font (Playfair Display, digits only) */
+#d{font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-weight:500;font-variant-numeric:lining-nums tabular-nums;letter-spacing:.01em}
+
+/* Mobile: days-left as a highlighted badge card */
+@media (max-width:640px){
+  .count{margin:28px auto 22px}
+  .count>div:first-of-type{position:relative;width:min(80vw,300px);padding:30px 16px 26px;gap:0;align-items:center;
+    background:#fff;border:1.5px solid #a47b3e;border-radius:22px;box-shadow:0 0 0 7px #fff,0 0 0 8px #d9c49a,0 18px 36px rgba(60,50,30,.18);
+    --green:#59664b;--muted:#7a6f5e;animation:daysglow 3.2s ease-in-out infinite}
+  .count>div:first-of-type::before{content:"✦  ✦  ✦";font-size:12px;letter-spacing:.3em;color:#a47b3e;margin-bottom:6px}
+  .count strong{color:var(--green);text-shadow:0 2px 0 #f0e8d9}
+  .count>div:first-of-type span{font-size:0;letter-spacing:0;margin-top:2px}
+  .count>div:first-of-type span::after{content:"DAYS TO GO";font:600 14px var(--sans);letter-spacing:.34em;color:#a47b3e;padding-left:.34em}
+}
+@keyframes daysglow{50%{box-shadow:0 0 0 7px #fff,0 0 0 8px #d9c49a,0 18px 44px rgba(164,123,62,.38)}}
+
+/* Save the Date: calendar part uses exactly the same background as the invitation-card pane */
+#save-date .side{background:var(--band)}
+
+/* new car: gentle bounce while driving, slightly larger */
+.vcar .bob{animation:bob .45s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-1.5px)}}
+.side .vcar{width:150px}.side .lane{height:90px}

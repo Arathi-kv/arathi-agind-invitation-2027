@@ -25,7 +25,7 @@ function reveal(){
   var t=new Date('2027-01-20T10:15:00+05:30').getTime();
   function p(n,l){return String(n).padStart(l||2,'0')}
   function tick(){var x=Math.max(0,t-Date.now()),q=Math.floor(x/1000);
-    document.getElementById('d').textContent=p(Math.floor(q/86400),3);
+    document.getElementById('d').textContent=String(Math.floor(q/86400));
     document.getElementById('h').textContent=p(Math.floor(q%86400/3600));
     document.getElementById('m').textContent=p(Math.floor(q%3600/60));
     document.getElementById('s').textContent=p(q%60)}
