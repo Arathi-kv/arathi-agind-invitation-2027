@@ -247,3 +247,16 @@ html body #couple,html body #couple .stick{background:#fcf9f3;color-scheme:light
 
 /* One look everywhere: always the light theme, on desktop and mobile, whatever the phone's dark-mode setting */
 :root{color-scheme:light}
+
+/* Invitation envelope: sage green and gold, ivory card, gold wax seal */
+#gate{background:radial-gradient(ellipse at 50% 28%,#fffaf0 0,#f3ead6 60%,#e8dcc0 100%)!important}
+#gate::before{content:"";position:absolute;inset:14px;border:1px solid #d9c49a;border-radius:4px;pointer-events:none;box-shadow:inset 0 0 0 5px #fffaf0,inset 0 0 0 6px #e6d6ae}
+#gate .overline{color:#a47b3e}
+.env{filter:drop-shadow(0 18px 26px rgba(40,50,30,.35))}
+.eb{background:linear-gradient(135deg,#4a5940,#3b4733)!important}
+.efront{background:linear-gradient(150deg,#74855f 0%,#59664b 55%,#48553d 100%)!important}
+.eflap{background:linear-gradient(#83947a,#59664b)!important}
+.ecard{background:#fffaf0!important;border:1px solid #cfae6a!important;box-shadow:inset 0 0 0 4px #fffaf0,inset 0 0 0 5px #e1cb98!important}
+.eseal{background:radial-gradient(circle at 35% 30%,#f3d98f,#c9a24f 55%,#9a7430)!important;color:#6b4c14!important;box-shadow:inset 0 2px 4px rgba(255,255,255,.55),inset 0 -4px 8px rgba(90,60,10,.45),0 6px 14px rgba(0,0,0,.4)!important}
+.eseal svg g{stroke:#7a5a22!important}.eseal svg{filter:drop-shadow(0 1px 0 rgba(255,235,170,.7))}.eseal b{color:#6b4c14;text-shadow:0 1px 0 rgba(255,235,170,.7)}
+#hint{background:transparent;border:1px solid #a47b3e;color:#59664b;box-shadow:none}
