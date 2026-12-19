@@ -5,8 +5,6 @@
 :root{--cream:#f7f1e7;--paper:#fcf9f3;--band:#f0e8d9;--ink:#30291f;--muted:#7a6f5e;--gold:#a47b3e;--gold2:#c4a36a;--green:#59664b;--btn:#59664b;--line:#e5dac8;--p1:#f3ecdc;--p2:#e2d6b8;
 --serif:"Cormorant Garamond",Georgia,serif;--sans:"DM Sans",system-ui,Arial,sans-serif;--script:"Great Vibes","Brush Script MT",cursive;
 --pad:clamp(64px,10vw,105px);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#1c1f19;--cream:#20241c;--band:#252a21;--ink:#efe8d8;--muted:#b3a98f;--gold:#cfab6c;--green:#a9c29b;--line:#3d4234;--p1:#2f3527;--p2:#262b20}}
-:root[data-theme="dark"]{--paper:#1c1f19;--cream:#20241c;--band:#252a21;--ink:#efe8d8;--muted:#b3a98f;--gold:#cfab6c;--green:#a9c29b;--line:#3d4234;--p1:#2f3527;--p2:#262b20}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%;overflow-x:clip}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.6;overflow-x:clip}
@@ -27,8 +25,6 @@ h2{font-family:var(--serif);font-weight:500;font-size:clamp(38px,6.5vw,60px);lin
 .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:18px}
 .lotus{position:absolute;z-index:0;width:clamp(110px,26vw,230px);mix-blend-mode:multiply;pointer-events:none}
 .tl{top:0;left:0}.tr{top:0;right:0}.bl{bottom:0;left:0}.br{bottom:0;right:0}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lotus{display:none}}
-:root[data-theme="dark"] .lotus{display:none}
 
 /* envelope gate */
 #gate{position:fixed;inset:0;z-index:100;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;cursor:pointer;transition:opacity 1s,visibility 1s}
@@ -248,3 +244,6 @@ html body #couple,html body #couple .stick{background:#fcf9f3;color-scheme:light
 /* new car: gentle bounce while driving, slightly larger */
 .vcar .bob{animation:bob .45s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-1.5px)}}
 .side .vcar{width:150px}.side .lane{height:90px}
+
+/* One look everywhere: always the light theme, on desktop and mobile, whatever the phone's dark-mode setting */
+:root{color-scheme:light}
