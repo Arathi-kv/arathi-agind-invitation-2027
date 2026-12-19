@@ -224,6 +224,7 @@ footer.ft{background:#242a20;color:#e9dfce;text-align:center;padding:40px 20px c
   #venue .vd .btn{margin:14px auto 0;display:inline-block}
   #venue .vd .qr{justify-content:center;margin:18px auto 0;padding-top:16px;border-top:1px solid #efe6d3;width:100%;text-align:left}
   #venue .vd .qr span{text-align:left}
-  /* Our Love Story: white background */
-  #couple,#couple .stick{background:#fff;--ink:#30291f;--muted:#7a6f5e;--gold:#a47b3e;color:#30291f}
 }
+
+/* Our Love Story: same light background on every device and colour mode (matches desktop) */
+html body #couple,html body #couple .stick{background:#fcf9f3;color-scheme:light;--ink:#30291f;--muted:#7a6f5e;--gold:#a47b3e;--green:#59664b;color:#30291f}
