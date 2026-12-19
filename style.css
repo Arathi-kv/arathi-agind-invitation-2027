@@ -208,3 +208,22 @@ footer.ft{background:#242a20;color:#e9dfce;text-align:center;padding:40px 20px c
 .couple .stick{contain:layout paint;touch-action:pan-y}
 .wk,.bd,.lo{backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:translateZ(0)}
 .up,.lo{will-change:auto}
+
+/* ===== Mobile: separate cards for Date & Venue, white Love Story ===== */
+@media (max-width:640px){
+  #venue .side{padding:48px 16px;max-width:none}
+  #venue .side>h2,#venue .side>.overline{text-align:center}
+  #venue .vd{--ink:#30291f;--muted:#7a6f5e;--gold:#a47b3e;color:#30291f;
+    display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;
+    margin:0 0 20px;padding:26px 20px 24px;background:#fff;border:1px solid #e5dac8;border-radius:16px;
+    box-shadow:0 10px 26px rgba(60,50,30,.12)}
+  #venue .vd .ic{width:auto;font-size:30px;padding:0}
+  #venue .vd.vi .il{flex:none;width:min(62%,220px);margin:0 auto}
+  #venue .vd>div{width:100%}
+  #venue .vd small{display:block;margin-bottom:2px}
+  #venue .vd .btn{margin:14px auto 0;display:inline-block}
+  #venue .vd .qr{justify-content:center;margin:18px auto 0;padding-top:16px;border-top:1px solid #efe6d3;width:100%;text-align:left}
+  #venue .vd .qr span{text-align:left}
+  /* Our Love Story: white background */
+  #couple,#couple .stick{background:#fff;--ink:#30291f;--muted:#7a6f5e;--gold:#a47b3e;color:#30291f}
+}
