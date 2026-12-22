@@ -1,3 +1,29 @@
+/* Our Love Story: the couple walks in once, when the section comes into view.
+   Kept at the very top and wrapped in try/catch so no other code can block it. */
+(function(){try{
+  var sec=document.getElementById('couple');if(!sec)return;
+  var stage=sec.querySelector('.stage'),hs=document.getElementById('hs'),c2=document.getElementById('cap2'),started=false;
+  var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function arrive(){stage.classList.add('arrived');if(hs)hs.classList.add('on');if(c2)c2.classList.add('on')}
+  if(still){arrive();return}
+  /* Browsers with native scroll animations: the walk follows the scroll (CSS does the moving);
+     JS only shows the hearts and the caption once the couple has arrived. */
+  if(window.CSS&&CSS.supports&&CSS.supports('animation-timeline','view()')){
+    var on=false;
+    function hearts(){var r=sec.getBoundingClientRect(),h=innerHeight,cover=(h-r.top)/(r.height+h),now=cover>=.42;
+      if(now!==on){on=now;if(hs)hs.classList.toggle('on',on);if(c2)c2.classList.toggle('on',on)}}
+    addEventListener('scroll',hearts,{passive:true});addEventListener('resize',hearts);hearts();return}
+  stage.classList.add('pre');
+  function start(){if(started)return;started=true;
+    removeEventListener('scroll',check);removeEventListener('resize',check);removeEventListener('load',check);
+    void stage.offsetWidth;setTimeout(function(){stage.classList.add('walk');setTimeout(arrive,3100)},250)}
+  function check(){var r=sec.getBoundingClientRect(),h=innerHeight||document.documentElement.clientHeight;
+    if(r.bottom<0){started=true;arrive();return}            /* scrolled past: show the finished scene */
+    if(r.top<h*.12&&r.bottom>h*.5)start()}                  /* start only once the section fills the screen */
+  addEventListener('scroll',check,{passive:true});addEventListener('resize',check);addEventListener('load',check);
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].intersectionRatio>=.9)start()},{threshold:[.9]});io.observe(sec)}
+  check();
+}catch(e){try{var s=document.getElementById('couple').querySelector('.stage');s.classList.remove('pre');s.classList.add('arrived')}catch(_){}}})();
 
 document.documentElement.classList.add('js');
 var opened=false;
@@ -34,34 +60,12 @@ function reveal(){
   document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent('You are invited to the wedding of Arathi & Agind on 20 January 2027. '+u);
   document.getElementById('cp').onclick=function(){var b=this;try{navigator.clipboard.writeText(u).then(function(){b.textContent='Copied ✓'},function(){b.textContent='Copy failed'})}catch(e){b.textContent='Copy failed'}};
 })();
-(function(){
-  var sec=document.getElementById('couple'),tk=false,hs=document.getElementById('hs');
-  var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function F(id){var w=document.getElementById(id);return{w:w,sh:w.querySelector('.sh'),bd:w.querySelector('.bd'),lo:w.querySelector('.lo')}}
-  var G=F('fg'),B=F('fb'),c2=document.getElementById('cap2');
-  function cl(x){return Math.min(1,Math.max(0,x))}
-  function pose(f,dir,x,ph,amp,sc){
-    var s=Math.sin(ph),a=Math.abs(s),bob=a*13*amp;
-    f.w.style.transform='translateX('+x+'px) scale('+sc+')';
-    f.bd.style.transform='translateY('+(-bob)+'px) rotate('+(dir*2.5*amp+s*2*amp)+'deg)';
-    f.lo.style.transform='skewX('+(-s*6*amp)+'deg) scaleY('+(1-a*.03*amp)+')';
-    f.sh.style.transform='scaleX('+(1-a*.2*amp)+')';f.sh.style.opacity=(1-a*.4*amp).toFixed(2);
-  }
-  function upd(){tk=false;
-    var r=sec.getBoundingClientRect(),tot=r.height-innerHeight,p=still?1:cl(-r.top/Math.max(1,tot*.85));
-    var w=cl(p/.72),e=w<.5?2*w*w:1-Math.pow(-2*w+2,2)/2;e=.4*w+.6*e;
-    var off=Math.max(innerWidth*.6,300),moving=w>0&&w<1&&!still;
-    var ph=w*Math.PI*13,amp=moving?cl(Math.min(w*10,(1-w)*6,1)):0,sc=.8+.2*e;
-    pose(B,1,-(1-e)*off,ph,amp,sc);pose(G,-1,(1-e)*off,ph+Math.PI*.6,amp,sc);
-    hs.classList.toggle('on',p>=.8);c2.classList.toggle('on',p>=.88)}
-  function rq(){if(!tk){tk=true;requestAnimationFrame(upd)}}
-  addEventListener('scroll',rq,{passive:true});addEventListener('resize',rq);upd();
-})();
+
 
 ;(function(){
 var CFG={familyMessage:"[Family invitation message \u2013 to be added]",bride:"[Bride's family names]",groom:"[Groom's family names]"};
 function $(s){return document.querySelector(s)}
-$('#fmsg').textContent=CFG.familyMessage;$('#bf').textContent=CFG.bride;$('#gf').textContent=CFG.groom;
+[['#fmsg',CFG.familyMessage],['#bf',CFG.bride],['#gf',CFG.groom]].forEach(function(x){var e=$(x[0]);if(e)e.textContent=x[1]});
 
 /* music: assets/audio/music.mp3 if present, else soft synthesized pad; starts only after a tap */
 var a=new Audio('assets/audio/music.mp3'),file=true,ctx,nodes=[],gain,on=false,muted=false;a.loop=true;a.volume=.5;a.onerror=function(){file=false};
