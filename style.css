@@ -344,3 +344,8 @@ footer.ft{background:#3b1322;color:#e9cfc8}.ft .mono span{color:#e6c88f}.ft a,.f
 /* ^ built-in copy of the hero picture, used automatically if assets/images/hero-bg.jpg is missing */
 
 /* Our Love Story background: soft rose gradient. Change --ls-bg (above, in the "html body #couple" rule) to any colour or gradient, e.g. #f6d3d8 */
+
+/* Auto-scroll button (phones) */
+.autos{position:fixed;left:14px;bottom:14px;z-index:60;width:46px;height:46px;border-radius:50%;border:1px solid var(--t-main);background:#fffaf5;color:var(--t-main);font-size:13px;line-height:1;cursor:pointer;box-shadow:0 6px 16px rgba(60,20,30,.25)}
+.autos.on{background:var(--t-main);color:#fff}
+.autos[hidden]{display:none}

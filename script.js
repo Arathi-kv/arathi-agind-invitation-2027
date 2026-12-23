@@ -79,3 +79,29 @@ mb.onclick=function(){set(!on)};
 mu.onclick=function(){muted=!muted;a.muted=muted;if(gain)gain.gain.value=muted?0:.12;mu.innerHTML=muted?'&#128263;':'&#128266;';mu.setAttribute('aria-label',muted?'Unmute music':'Mute music')};
 var gate=$('#gate');if(gate)gate.addEventListener('click',function(){if(!on)set(true)},{once:true});
 })();
+
+/* Auto scroll (phones): starts gently after the envelope opens, any touch/scroll stops it,
+   and the round ▼ button (bottom left) starts or pauses it. Change SPEED to make it faster or slower. */
+(function(){try{
+  var SPEED=75,SLOW=55;                                   /* pixels per second (slower while the couple walks) */
+  var gate=document.getElementById('gate');if(!gate)return;
+  var mob=window.matchMedia&&matchMedia('(max-width:820px)').matches;if(!mob)return;
+  var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var btn=document.createElement('button');btn.type='button';btn.className='autos';btn.hidden=true;
+  btn.setAttribute('aria-pressed','false');btn.setAttribute('aria-label','Start auto scroll');btn.textContent='\u25BC';document.body.appendChild(btn);
+  var run=false,raf=0,last=0,y=0,timer=0;
+  function maxY(){return document.documentElement.scrollHeight-innerHeight}
+  function speed(){var c=document.getElementById('couple');if(c){var r=c.getBoundingClientRect();if(r.top<innerHeight*.5&&r.bottom>innerHeight*.2)return SLOW}return SPEED}
+  function go(v){try{window.scrollTo({top:v,behavior:'instant'})}catch(e){window.scrollTo(0,v)}}
+  function step(t){if(!run)return;if(Math.abs(window.scrollY-y)>8){stop();return}   /* something else moved the page: stop */
+    var dt=Math.min(50,t-last)/1000;last=t;y+=speed()*dt;
+    if(y>=maxY()-1){go(maxY());stop();return}go(y);raf=requestAnimationFrame(step)}
+  function start(){if(run)return;clearTimeout(timer);timer=0;y=window.scrollY;run=true;last=performance.now();
+    btn.classList.add('on');btn.setAttribute('aria-pressed','true');btn.setAttribute('aria-label','Pause auto scroll');btn.textContent='\u275A\u275A';raf=requestAnimationFrame(step)}
+  function stop(){run=false;cancelAnimationFrame(raf);btn.classList.remove('on');btn.setAttribute('aria-pressed','false');btn.setAttribute('aria-label','Start auto scroll');btn.textContent='\u25BC'}
+  btn.addEventListener('click',function(){run?stop():start()});
+  ['touchstart','wheel','keydown','mousedown'].forEach(function(ev){addEventListener(ev,function(e){
+    if(e.target&&e.target.closest&&e.target.closest('.mus,.autos'))return;
+    if(timer){clearTimeout(timer);timer=0}if(run)stop()},{passive:true})});
+  gate.addEventListener('click',function(){btn.hidden=false;if(!still)timer=setTimeout(start,4800)},{once:true});
+}catch(e){}})();
