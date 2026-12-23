@@ -3,7 +3,6 @@
 (function(){try{
   var sec=document.getElementById('couple');if(!sec)return;
   var stage=sec.querySelector('.stage'),hs=document.getElementById('hs'),c2=document.getElementById('cap2');
-  if(!stage)return;                               /* the image walk is replaced by the video */
   var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   function hearts(on){if(hs)hs.classList.toggle('on',on);if(c2)c2.classList.toggle('on',on)}
   if(still){stage.classList.add('arrived');hearts(true);return}
@@ -98,29 +97,4 @@ var gate=$('#gate');if(gate)gate.addEventListener('click',function(){if(!on)set(
     if(e.target&&e.target.closest&&e.target.closest('.mus,.autos'))return;
     if(timer){clearTimeout(timer);timer=0}if(run)stop()},{passive:true})});
   gate.addEventListener('click',function(){btn.hidden=false;if(!still)timer=setTimeout(start,4800)},{once:true});
-}catch(e){}})();
-
-/* Our Love Story video: plays (muted) when it is on screen, tap to play/pause, speaker button for sound.
-   Phone auto-scroll waits while it plays; background music pauses while the video has sound. */
-(function(){try{
-  var v=document.getElementById('lsvid'),play=document.getElementById('lsplay'),snd=document.getElementById('lssound'),box=document.getElementById('lsv');
-  if(!v)return;
-  var userPaused=false,cap=0,musicWasOn=false,music=document.getElementById('music');
-  function hold(on){window._walking=on;clearTimeout(cap);if(on)cap=setTimeout(function(){window._walking=false},30000)}
-  function musicOff(){if(music&&music.getAttribute('aria-pressed')==='true'){musicWasOn=true;music.click()}}
-  function musicBack(){if(musicWasOn&&music&&music.getAttribute('aria-pressed')!=='true'){music.click()}musicWasOn=false}
-  function sync(){var playing=!v.paused&&!v.ended;box.classList.toggle('playing',playing);play.setAttribute('aria-label',playing?'Pause video':'Play video');
-    play.firstChild.textContent=v.ended?'\u21BA':'\u25B6';snd.hidden=!playing&&v.paused&&!v.currentTime;hold(playing)}
-  v.addEventListener('play',sync);v.addEventListener('pause',function(){sync();musicBack()});v.addEventListener('ended',function(){sync();musicBack()});
-  function toggle(){if(v.paused||v.ended){userPaused=false;if(v.ended)v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){})}else{userPaused=true;v.pause()}}
-  play.addEventListener('click',function(e){e.stopPropagation();toggle()});v.addEventListener('click',toggle);
-  snd.addEventListener('click',function(){v.muted=!v.muted;snd.textContent=v.muted?'\uD83D\uDD07':'\uD83D\uDD0A';snd.setAttribute('aria-pressed',String(!v.muted));
-    snd.setAttribute('aria-label',v.muted?'Turn sound on':'Turn sound off');if(!v.muted&&!v.paused)musicOff();else musicBack()});
-  v.addEventListener('volumechange',function(){if(v.muted)musicBack()});
-  if('IntersectionObserver' in window){
-    new IntersectionObserver(function(es){var e=es[0];
-      if(e.intersectionRatio>=.6&&!userPaused&&v.paused&&!v.ended){var p=v.play();if(p&&p.catch)p.catch(function(){})}
-      else if(e.intersectionRatio<.15&&!v.paused){v.pause()}
-    },{threshold:[0,.15,.6]}).observe(box)}
-  v.addEventListener('error',function(){box.classList.add('novideo')},true);
 }catch(e){}})();
