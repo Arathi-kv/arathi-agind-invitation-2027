@@ -1,28 +1,20 @@
-/* Our Love Story: the couple walks in once, when the section comes into view.
-   Kept at the very top and wrapped in try/catch so no other code can block it. */
+/* Our Love Story: the couple walks in (smooth, timed) when the section is on screen, and again if you come back to it.
+   While they walk, the phone auto-scroll waits (window._walking). Kept at the top and wrapped in try/catch. */
 (function(){try{
   var sec=document.getElementById('couple');if(!sec)return;
-  var stage=sec.querySelector('.stage'),hs=document.getElementById('hs'),c2=document.getElementById('cap2'),started=false;
+  var stage=sec.querySelector('.stage'),hs=document.getElementById('hs'),c2=document.getElementById('cap2');
   var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function arrive(){stage.classList.add('arrived');if(hs)hs.classList.add('on');if(c2)c2.classList.add('on')}
-  if(still){arrive();return}
-  /* Browsers with native scroll animations: the walk follows the scroll (CSS does the moving);
-     JS only shows the hearts and the caption once the couple has arrived. */
-  if(window.CSS&&CSS.supports&&CSS.supports('animation-timeline','view()')){
-    var on=false;
-    function hearts(){var r=sec.getBoundingClientRect(),h=innerHeight,cover=(h-r.top)/(r.height+h),now=cover>=.42;
-      if(now!==on){on=now;if(hs)hs.classList.toggle('on',on);if(c2)c2.classList.toggle('on',on)}}
-    addEventListener('scroll',hearts,{passive:true});addEventListener('resize',hearts);hearts();return}
+  function hearts(on){if(hs)hs.classList.toggle('on',on);if(c2)c2.classList.toggle('on',on)}
+  if(still){stage.classList.add('arrived');hearts(true);return}
+  var state='idle',timer=0;
   stage.classList.add('pre');
-  function start(){if(started)return;started=true;
-    removeEventListener('scroll',check);removeEventListener('resize',check);removeEventListener('load',check);
-    void stage.offsetWidth;setTimeout(function(){stage.classList.add('walk');setTimeout(arrive,3100)},250)}
+  function reset(){state='idle';clearTimeout(timer);window._walking=false;stage.classList.remove('walk','arrived');stage.classList.add('pre');hearts(false)}
+  function start(){state='walking';window._walking=true;void stage.offsetWidth;stage.classList.add('walk');
+    timer=setTimeout(function(){state='done';stage.classList.add('arrived');hearts(true);setTimeout(function(){window._walking=false},800)},3100)}
   function check(){var r=sec.getBoundingClientRect(),h=innerHeight||document.documentElement.clientHeight;
-    if(r.bottom<0){started=true;arrive();return}            /* scrolled past: show the finished scene */
-    if(r.top<h*.12&&r.bottom>h*.5)start()}                  /* start only once the section fills the screen */
-  addEventListener('scroll',check,{passive:true});addEventListener('resize',check);addEventListener('load',check);
-  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].intersectionRatio>=.9)start()},{threshold:[.9]});io.observe(sec)}
-  check();
+    if(state==='idle'&&r.top<h*.25&&r.bottom>h*.5)start();
+    else if(state==='done'&&(r.bottom<-40||r.top>h+40))reset()}
+  addEventListener('scroll',check,{passive:true});addEventListener('resize',check);addEventListener('load',check);check();
 }catch(e){try{var s=document.getElementById('couple').querySelector('.stage');s.classList.remove('pre');s.classList.add('arrived')}catch(_){}}})();
 
 document.documentElement.classList.add('js');
@@ -83,7 +75,7 @@ var gate=$('#gate');if(gate)gate.addEventListener('click',function(){if(!on)set(
 /* Auto scroll (phones): starts gently after the envelope opens, any touch/scroll stops it,
    and the round ▼ button (bottom left) starts or pauses it. Change SPEED to make it faster or slower. */
 (function(){try{
-  var SPEED=75,SLOW=55;                                   /* pixels per second (slower while the couple walks) */
+  var SPEED=75,SLOW=75;                                   /* pixels per second (slower while the couple walks) */
   var gate=document.getElementById('gate');if(!gate)return;
   var mob=window.matchMedia&&matchMedia('(max-width:820px)').matches;if(!mob)return;
   var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -93,7 +85,8 @@ var gate=$('#gate');if(gate)gate.addEventListener('click',function(){if(!on)set(
   function maxY(){return document.documentElement.scrollHeight-innerHeight}
   function speed(){var c=document.getElementById('couple');if(c){var r=c.getBoundingClientRect();if(r.top<innerHeight*.5&&r.bottom>innerHeight*.2)return SLOW}return SPEED}
   function go(v){try{window.scrollTo({top:v,behavior:'instant'})}catch(e){window.scrollTo(0,v)}}
-  function step(t){if(!run)return;if(Math.abs(window.scrollY-y)>8){stop();return}   /* something else moved the page: stop */
+  function step(t){if(!run)return;if(Math.abs(window.scrollY-y)>8){stop();return}
+    if(window._walking){last=t;raf=requestAnimationFrame(step);return}   /* wait while the couple walks */   /* something else moved the page: stop */
     var dt=Math.min(50,t-last)/1000;last=t;y+=speed()*dt;
     if(y>=maxY()-1){go(maxY());stop();return}go(y);raf=requestAnimationFrame(step)}
   function start(){if(run)return;clearTimeout(timer);timer=0;y=window.scrollY;run=true;last=performance.now();
